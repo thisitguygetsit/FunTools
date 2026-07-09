@@ -1,0 +1,15 @@
+{
+  "name": "Bicara — English ⇄ Bahasa Indonesia",
+  "short_name": "Bicara",
+  "description": "Elegant offline-friendly English ⇄ Bahasa Indonesia translator with voice, made for life in Bali.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
