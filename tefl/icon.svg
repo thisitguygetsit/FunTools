@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8adfcd"/>
+      <stop offset="1" stop-color="#e8c78a"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#161b22" stroke="#2d333b" stroke-width="2"/>
+  <!-- graduation cap -->
+  <polygon points="32,14 56,24 32,34 8,24" fill="url(#g)"/>
+  <path d="M18 28v10c0 4 6 7 14 7s14-3 14-7V28l-14 6z" fill="#4cc2a9" opacity=".85"/>
+  <line x1="54" y1="25" x2="54" y2="40" stroke="#e8c78a" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="54" cy="42" r="2.6" fill="#e8c78a"/>
+</svg>

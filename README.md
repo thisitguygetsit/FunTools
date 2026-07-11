@@ -1,3 +1,14 @@
+# FunTools
+
+Two browser apps, both live from this repo via GitHub Pages:
+
+- **Bicara** (this page, at the repo root) — English ⇄ Bahasa Indonesia voice translator.
+- **[LevelUp English](tefl/)** (`/tefl/`) — CEFR-aligned adaptive English assessment,
+  grammar diagnostic and multilingual needs analysis for TEFL students, with results
+  emailed to the teacher. See [tefl/README.md](tefl/README.md) for setup.
+
+---
+
 # Bicara 🌺 — English ⇄ Bahasa Indonesia
 
 *Bicara* (Indonesian for “speak”) is an elegant, dark-themed translator made for everyday
