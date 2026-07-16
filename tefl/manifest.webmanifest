@@ -1,0 +1,13 @@
+{
+  "name": "LevelUp English — CEFR Assessment",
+  "short_name": "LevelUp",
+  "description": "Adaptive CEFR English assessment, grammar diagnostic and needs analysis for TEFL students.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
