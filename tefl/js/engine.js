@@ -6,9 +6,18 @@
    alternative to full IRT-based CAT for small item banks).
    =================================================================== */
 
-const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+const LEVELS = ['Pre-A1', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
 const LEVEL_INFO = {
+  'Pre-A1': {
+    name: 'Starter',
+    summary: 'Is taking the very first steps in English: single words, set phrases and basic classroom language.',
+    cando: [
+      'Can recognise and use isolated everyday words (numbers, colours, days).',
+      'Can understand very short, simple instructions delivered slowly.',
+      'Can greet people and give their name and age with memorised phrases.'
+    ]
+  },
   A1: {
     name: 'Beginner',
     summary: 'Can understand and use familiar everyday expressions and very basic phrases.',
@@ -74,7 +83,7 @@ class AdaptiveTest {
     this.bank = bank.slice();
     this.stages = opts.stages ?? 5;
     this.perStage = opts.perStage ?? 4;
-    this.levelIdx = opts.startLevel ?? 2;           // B1
+    this.levelIdx = opts.startLevel ?? LEVELS.indexOf('B1');
     this.stage = 0;
     this.used = new Set();
     this.history = [];                              // {item, choice, correct, ms}
@@ -161,7 +170,14 @@ class AdaptiveTest {
     let mastered = false;
     for (let i = LEVELS.length - 1; i >= 0; i--) {
       const p = perLevel[LEVELS[i]];
-      if (p && p.total >= 3 && p.right / p.total >= 0.6) { idx = i; mastered = true; break; }
+      if (!p || p.total < 3 || p.right / p.total < 0.6) continue;
+      // consistency guard: a fluked hard stage doesn't count as mastery
+      // if the candidate then failed clearly easier material
+      const contradicted = LEVELS.slice(0, i).some(lv => {
+        const q = perLevel[lv];
+        return q && q.total >= 3 && q.right / q.total < 0.5;
+      });
+      if (!contradicted) { idx = i; mastered = true; break; }
     }
     const at = perLevel[LEVELS[idx]];
     const accAt = at ? at.right / at.total : 0;
