@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Baúl de los Juegos — Discover. Play. Learn.</title>
+  <meta name="description"
+        content="Aprende inglés jugando: abre el baúl, descubre desafíos y gana llaves, estrellas e insignias. Para hispanohablantes.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/trunk.svg">
+
+  <!-- Google Fonts (con fuentes de reserva definidas en styles.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <!-- ======================= CABECERA / NAVEGACIÓN ======================= -->
+  <header class="site-header">
+    <button type="button" class="brand" id="brand-home" aria-label="El Baúl de los Juegos — ir al inicio">
+      <span class="brand-icon" aria-hidden="true">🧳</span>
+      <span class="brand-text">
+        <span class="brand-name">El Baúl de los Juegos</span>
+        <span class="brand-tagline">Discover. Play. Learn.</span>
+      </span>
+    </button>
+
+    <button type="button" class="nav-toggle" id="nav-toggle"
+            aria-expanded="false" aria-controls="main-nav">
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="visually-hidden">Abrir menú de navegación</span>
+    </button>
+
+    <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+      <ul>
+        <li><button type="button" class="nav-link" data-view="welcome">Inicio</button></li>
+        <li><button type="button" class="nav-link" data-view="dashboard">Mi Baúl</button></li>
+        <li><button type="button" class="nav-link" data-view="games">Juegos</button></li>
+        <li><button type="button" class="nav-link" data-view="progress">Progreso</button></li>
+        <li><button type="button" class="nav-link" data-view="howto">Cómo jugar</button></li>
+        <li><button type="button" class="nav-link" data-view="about">Acerca de</button></li>
+      </ul>
+    </nav>
+
+    <div class="header-tools">
+      <span class="header-stat" id="header-stars" title="Estrellas">
+        <span aria-hidden="true">⭐</span><span id="header-stars-count">0</span>
+        <span class="visually-hidden">estrellas</span>
+      </span>
+      <span class="header-stat" id="header-keys" title="Llaves">
+        <span aria-hidden="true">🗝️</span><span id="header-keys-count">0</span>
+        <span class="visually-hidden">llaves</span>
+      </span>
+      <button type="button" class="sound-toggle" id="sound-toggle"
+              aria-pressed="false" aria-label="Activar sonido">
+        <span id="sound-toggle-icon" aria-hidden="true">🔇</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================ CONTENIDO ============================ -->
+  <main id="main">
+
+    <!-- ------------------------ 1. BIENVENIDA ------------------------ -->
+    <section id="view-welcome" class="view view-welcome" aria-labelledby="welcome-title">
+      <div class="welcome-inner">
+        <div class="welcome-trunk" aria-hidden="true">
+          <div class="mini-trunk">
+            <div class="mini-trunk-lid"></div>
+            <div class="mini-trunk-body">
+              <div class="mini-trunk-lock"></div>
+            </div>
+            <div class="mini-trunk-glow"></div>
+          </div>
+          <span class="floaty floaty-1">🗝️</span>
+          <span class="floaty floaty-2">⭐</span>
+          <span class="floaty floaty-3">✉️</span>
+          <span class="floaty floaty-4">🧭</span>
+        </div>
+
+        <h1 id="welcome-title" class="welcome-title">El Baúl de los Juegos</h1>
+        <p class="welcome-tagline">Discover. Play. Learn.</p>
+        <p class="welcome-intro">
+          Abre el baúl, descubre nuevos desafíos y aprende inglés jugando.
+          Cada compartimento guarda un reto diferente: ordena oraciones,
+          desenmascara falsos amigos, agudiza el oído y colecciona llaves,
+          estrellas e insignias.
+        </p>
+
+        <form id="welcome-form" class="welcome-form" novalidate>
+          <div class="form-row">
+            <label for="student-name">¿Cómo te llamas?</label>
+            <input type="text" id="student-name" name="student-name"
+                   autocomplete="given-name" maxlength="30"
+                   placeholder="Escribe tu nombre" aria-describedby="name-error">
+            <p id="name-error" class="form-error" role="alert" hidden></p>
+          </div>
+
+          <fieldset class="form-row difficulty-row">
+            <legend>Elige tu nivel</legend>
+            <div class="difficulty-options">
+              <label class="difficulty-option">
+                <input type="radio" name="difficulty" value="beginner" checked>
+                <span class="difficulty-card">
+                  <span class="difficulty-icon" aria-hidden="true">🌱</span>
+                  <span class="difficulty-name">Principiante</span>
+                  <span class="difficulty-desc">Frases sencillas y vocabulario básico</span>
+                </span>
+              </label>
+              <label class="difficulty-option">
+                <input type="radio" name="difficulty" value="intermediate">
+                <span class="difficulty-card">
+                  <span class="difficulty-icon" aria-hidden="true">🧭</span>
+                  <span class="difficulty-name">Intermedio</span>
+                  <span class="difficulty-desc">Retos con más vocabulario y gramática</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-row sound-row">
+            <label class="switch-label" for="welcome-sound">
+              <input type="checkbox" id="welcome-sound">
+              <span class="switch" aria-hidden="true"></span>
+              Activar sonidos del juego (opcional)
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-big" id="open-trunk-btn">
+            <span aria-hidden="true">🔓</span> Abrir el baúl
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- --------------------- 2. PANEL DEL BAÚL ---------------------- -->
+    <section id="view-dashboard" class="view" aria-labelledby="dashboard-title" hidden>
+      <div class="view-inner">
+        <header class="view-header">
+          <h2 id="dashboard-title">Mi Baúl</h2>
+          <p id="dashboard-greeting" class="view-subtitle"></p>
+        </header>
+
+        <div class="dashboard-stats" id="dashboard-stats">
+          <!-- Tarjetas de estadísticas generadas por script.js -->
+        </div>
+
+        <div class="daily-challenge card" id="daily-challenge">
+          <!-- Reto del día generado por script.js -->
+        </div>
+
+        <h3 class="trunk-heading">Compartimentos del baúl</h3>
+        <p class="trunk-hint">Elige un compartimento para jugar. Los cajones con candado se abren con llaves. 🗝️</p>
+
+        <div class="trunk" aria-label="Baúl con compartimentos de juegos">
+          <div class="trunk-lid" aria-hidden="true">
+            <div class="trunk-strap trunk-strap-left"></div>
+            <div class="trunk-strap trunk-strap-right"></div>
+            <div class="trunk-plate">El Baúl de los Juegos</div>
+          </div>
+          <div class="trunk-body">
+            <div class="trunk-compartments" id="trunk-compartments">
+              <!-- Compartimentos generados por script.js -->
+            </div>
+            <div class="trunk-base" aria-hidden="true">
+              <div class="trunk-lock"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-actions">
+          <button type="button" class="btn btn-ghost" id="reset-progress-btn">
+            🧹 Reiniciar mi progreso
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------- 3. JUEGOS -------------------------- -->
+    <section id="view-games" class="view" aria-labelledby="games-title" hidden>
+      <div class="view-inner">
+        <header class="view-header">
+          <h2 id="games-title">Juegos</h2>
+          <p class="view-subtitle">
+            Cinco desafíos, un objetivo: que el inglés deje de darte miedo.
+          </p>
+        </header>
+        <div class="game-cards" id="game-cards">
+          <!-- Tarjetas de juego generadas por script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------ 4. PROGRESO ------------------------- -->
+    <section id="view-progress" class="view" aria-labelledby="progress-title" hidden>
+      <div class="view-inner">
+        <header class="view-header">
+          <h2 id="progress-title">Progreso</h2>
+          <p class="view-subtitle">Tu aventura con el inglés, paso a paso.</p>
+        </header>
+        <div id="progress-content">
+          <!-- Contenido generado por script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------- 5. CÓMO JUGAR ------------------------ -->
+    <section id="view-howto" class="view" aria-labelledby="howto-title" hidden>
+      <div class="view-inner">
+        <header class="view-header">
+          <h2 id="howto-title">Cómo jugar</h2>
+          <p class="view-subtitle">Nuestro método en tres pasos: Discover. Play. Learn.</p>
+        </header>
+
+        <div class="howto-steps">
+          <article class="howto-step card">
+            <span class="stage-chip stage-discover">Descubre</span>
+            <h3><span aria-hidden="true">🔍</span> Discover</h3>
+            <p>
+              Antes de cada reto te presentamos la idea clave: una palabra,
+              una regla de gramática o una situación real. Sin listas
+              interminables: solo lo que necesitas para jugar.
+            </p>
+          </article>
+          <article class="howto-step card">
+            <span class="stage-chip stage-play">Juega</span>
+            <h3><span aria-hidden="true">🎮</span> Play</h3>
+            <p>
+              Pon a prueba lo que sabes con desafíos interactivos: ordena
+              palabras, escucha frases, une parejas… Si te equivocas, no pasa
+              nada: casi siempre tienes otro intento y una pista disponible.
+            </p>
+          </article>
+          <article class="howto-step card">
+            <span class="stage-chip stage-learn">Aprende</span>
+            <h3><span aria-hidden="true">💡</span> Learn</h3>
+            <p>
+              Después de responder verás la solución, una explicación breve en
+              español, un ejemplo extra en inglés y una idea clave para
+              recordar. Aprender del error es parte del juego.
+            </p>
+          </article>
+        </div>
+
+        <div class="card howto-rewards">
+          <h3><span aria-hidden="true">🏆</span> Recompensas</h3>
+          <ul class="howto-list">
+            <li><strong>⭐ Estrellas:</strong> 1 por respuesta correcta, con estrella extra si aciertas al primer intento.</li>
+            <li><strong>🗝️ Llaves:</strong> ganas 1 llave cada vez que completas un juego.</li>
+            <li><strong>🔓 Compartimentos:</strong> el Mystery Drawer se abre cuando reúnes 4 llaves.</li>
+            <li><strong>🎖️ Insignias:</strong> logros especiales por tus hitos más importantes.</li>
+            <li><strong>📬 Reto del día:</strong> una pregunta diaria con estrellas de regalo.</li>
+          </ul>
+          <p class="howto-cheer">
+            No hay respuestas «malas»: cada error es una pista nueva. ¡Abre el
+            baúl cada día y verás tu progreso crecer! 🌟
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------ 6. ACERCA DE ------------------------ -->
+    <section id="view-about" class="view" aria-labelledby="about-title" hidden>
+      <div class="view-inner">
+        <header class="view-header">
+          <h2 id="about-title">Acerca de</h2>
+        </header>
+
+        <div class="card about-card">
+          <p>
+            <strong>El Baúl de los Juegos</strong> ayuda a estudiantes
+            hispanohablantes a ganar confianza en inglés mediante práctica
+            interactiva y divertida. Cada juego está diseñado pensando en los
+            errores más comunes de quienes hablamos español: los falsos
+            amigos, el orden de las palabras, los auxiliares
+            <em>do/does</em>, la diferencia entre <em>make</em> y
+            <em>do</em>… Aquí no hay exámenes: hay un baúl lleno de retos.
+          </p>
+
+          <h3>Información del proyecto</h3>
+          <ul class="about-list">
+            <!-- MARCADOR: sustituye estos datos por los reales -->
+            <li><strong>Creador/a:</strong> <span class="placeholder">[Tu nombre aquí]</span></li>
+            <li><strong>Contacto:</strong> <span class="placeholder">[tu-correo@ejemplo.com]</span></li>
+            <li><strong>Repositorio:</strong> <span class="placeholder">[https://github.com/tu-usuario/el-baul-de-los-juegos]</span></li>
+            <li><strong>Redes sociales:</strong> <span class="placeholder">[@tu-usuario en tus redes]</span></li>
+            <li><strong>Próximos cursos:</strong> <span class="placeholder">[Información sobre futuros cursos y talleres]</span></li>
+          </ul>
+          <p class="about-note">
+            Los textos entre corchetes son marcadores de posición: edita
+            <code>index.html</code> para personalizarlos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------- 7. PANTALLA DE JUEGO --------------------- -->
+    <section id="view-game" class="view view-game" aria-labelledby="game-title" hidden>
+      <div class="view-inner">
+        <header class="game-header">
+          <div class="game-header-top">
+            <h2 id="game-title">Juego</h2>
+            <button type="button" class="btn btn-ghost btn-small" id="game-exit-btn">
+              ↩ Volver al baúl
+            </button>
+          </div>
+          <div class="game-status" id="game-status" hidden>
+            <span id="game-question-counter">Pregunta 1 de 6</span>
+            <span id="game-session-score"><span aria-hidden="true">⭐</span> 0 <span class="visually-hidden">estrellas en esta partida</span></span>
+          </div>
+          <div class="progress-track" id="game-progress-track" hidden>
+            <div class="progress-fill" id="game-progress-fill" style="width:0%"></div>
+          </div>
+        </header>
+
+        <div id="game-stage-area">
+          <!-- Contenido del juego generado por script.js -->
+        </div>
+
+        <p id="game-feedback-live" class="visually-hidden" aria-live="polite"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== CELEBRACIÓN / RECOMPENSAS ==================== -->
+  <div id="celebration-overlay" class="celebration-overlay" hidden>
+    <div class="celebration-box" role="alertdialog" aria-modal="true"
+         aria-labelledby="celebration-title" aria-describedby="celebration-text">
+      <div class="confetti" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p class="celebration-icon" id="celebration-icon" aria-hidden="true">🎉</p>
+      <h2 id="celebration-title">¡Enhorabuena!</h2>
+      <p id="celebration-text"></p>
+      <button type="button" class="btn btn-primary" id="celebration-close-btn">¡Genial!</button>
+    </div>
+  </div>
+
+  <!-- Mensajes emergentes breves -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="site-footer">
+    <p>
+      🧳 El Baúl de los Juegos — <em>Discover. Play. Learn.</em> ·
+      Hecho con cariño para estudiantes de inglés hispanohablantes.
+    </p>
+  </footer>
+
+  <!-- Datos primero, lógica después -->
+  <script src="data/games.js"></script>
+  <script src="data/questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
