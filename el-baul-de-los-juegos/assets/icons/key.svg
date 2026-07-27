@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Llave dorada">
+  <!-- Cabeza de la llave -->
+  <circle cx="20" cy="20" r="11" fill="none" stroke="#f2b632" stroke-width="6"/>
+  <!-- Cuerpo -->
+  <path d="M28 28 L50 50" stroke="#f2b632" stroke-width="6" stroke-linecap="round"/>
+  <!-- Dientes -->
+  <path d="M44 44 L40 48 M50 50 L45 55" stroke="#f2b632" stroke-width="5" stroke-linecap="round"/>
+</svg>
