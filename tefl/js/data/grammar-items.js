@@ -7,6 +7,38 @@
 
 export const GRAMMAR_ITEMS = [
 
+  /* ---------------- Pre-A1 ---------------- */
+  { id: 'g-pa1-1', level: 'Pre-A1', skill: 'grammar', topic: 'verb “to be” (I am)',
+    text: 'I ___ happy.',
+    options: ['am', 'is', 'are', 'be'], answer: 0 },
+  { id: 'g-pa1-2', level: 'Pre-A1', skill: 'grammar', topic: 'subject pronouns',
+    text: '___ is my sister.',
+    options: ['She', 'Her', 'Hers', 'Him'], answer: 0 },
+  { id: 'g-pa1-3', level: 'Pre-A1', skill: 'grammar', topic: 'plurals (basic)',
+    text: 'One cat, two ___.',
+    options: ['cats', 'cat', 'cates', 'caty'], answer: 0 },
+  { id: 'g-pa1-4', level: 'Pre-A1', skill: 'grammar', topic: 'a / an (basic)',
+    text: 'This is ___ orange.',
+    options: ['an', 'a', 'on', 'in'], answer: 0 },
+  { id: 'g-pa1-5', level: 'Pre-A1', skill: 'grammar', topic: 'question words (basic)',
+    text: '___ old are you? — I’m seven.',
+    options: ['How', 'What', 'Who', 'Why'], answer: 0 },
+  { id: 'g-pa1-6', level: 'Pre-A1', skill: 'grammar', topic: 'this / these',
+    text: '___ is my book.',
+    options: ['This', 'These', 'They', 'Them'], answer: 0 },
+  { id: 'g-pa1-7', level: 'Pre-A1', skill: 'grammar', topic: 'have got / has got',
+    text: 'She ___ got a bike.',
+    options: ['has', 'have', 'haves', 'is'], answer: 0 },
+  { id: 'g-pa1-8', level: 'Pre-A1', skill: 'grammar', topic: 'prepositions (basic)',
+    text: 'The cat is ___ the box.',
+    options: ['in', 'at', 'of', 'to'], answer: 0 },
+  { id: 'g-pa1-9', level: 'Pre-A1', skill: 'grammar', topic: 'can (basic)',
+    text: 'Birds ___ fly.',
+    options: ['can', 'cans', 'is', 'do can'], answer: 0 },
+  { id: 'g-pa1-10', level: 'Pre-A1', skill: 'grammar', topic: 'numbers & plurals',
+    text: 'There are two ___ on the table.',
+    options: ['apples', 'apple', 'an apple', 'appels'], answer: 0 },
+
   /* ---------------- A1 ---------------- */
   { id: 'g-a1-1', level: 'A1', skill: 'grammar', topic: 'verb “to be”',
     text: 'They ___ students at this school.',

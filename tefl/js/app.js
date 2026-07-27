@@ -16,15 +16,15 @@ const TESTS = {
     title: 'English Assessment',
     icon: '🧭',
     bank: ENGLISH_ITEMS,
-    opts: { stages: 5, perStage: 4, startLevel: 2 },
+    opts: { stages: 5, perStage: 4, startLevel: LEVELS.indexOf('B1') },
     blurb: 'An adaptive placement test of vocabulary, grammar in use, reading and listening. The questions adapt to your answers — it gets easier or harder depending on how you do, so every question counts.',
-    details: ['20 questions · about 15 minutes', 'Includes listening — use headphones if you can', 'You can’t go back, so answer carefully', 'Your CEFR level (A1–C2) is calculated at the end']
+    details: ['20 questions · about 15 minutes', 'Includes listening — use headphones if you can', 'You can’t go back, so answer carefully', 'Your CEFR level (Pre-A1–C2) is calculated at the end']
   },
   grammar: {
     title: 'Grammar Test',
     icon: '🧩',
     bank: GRAMMAR_ITEMS,
-    opts: { stages: 5, perStage: 4, startLevel: 2 },
+    opts: { stages: 5, perStage: 4, startLevel: LEVELS.indexOf('B1') },
     blurb: 'An adaptive grammar diagnostic aligned to the CEFR. Beyond a level, it identifies the specific grammar points you should review — perfect for planning your classes.',
     details: ['20 questions · about 12 minutes', 'Every question targets a specific grammar point', 'You can’t go back, so answer carefully', 'You get a level plus a list of areas to work on']
   }
@@ -67,22 +67,67 @@ function speak(text, onend) {
 }
 if (hasTTS) speechSynthesis.getVoices(); // warm the voice list
 
-/* ---------------- home ---------------- */
+/* ---------------- student portal ---------------- */
 
-function showHome() {
+/* The student signs in once; their identity is attached to every test
+   and questionnaire result until "change student" is used. */
+function getStudent() {
+  try { return JSON.parse(sessionStorage.getItem('tefl-student')); } catch { return null; }
+}
+function setStudent(s) {
+  try {
+    if (s) sessionStorage.setItem('tefl-student', JSON.stringify(s));
+    else sessionStorage.removeItem('tefl-student');
+  } catch { /* private mode — identity just won't survive a refresh */ }
+}
+
+function showPortal() {
   const node = h(`
     <div class="stack">
       <section class="hero card">
         <h2>Welcome! 👋</h2>
+        <p>Before you start, tell us who you are so your teacher knows whose
+        results these are. Then you can take the activities in any order.</p>
+        <label class="field"><span>Your full name *</span>
+          <input id="p-name" type="text" autocomplete="name" placeholder="e.g. María González"></label>
+        <label class="field"><span>Your email (optional)</span>
+          <input id="p-email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+        <p class="err" id="err" hidden>Please enter your name to continue.</p>
+        <button class="primary" id="next">Next ›</button>
+      </section>
+    </div>`);
+  const go = () => {
+    const name = node.querySelector('#p-name').value.trim();
+    if (!name) { node.querySelector('#err').hidden = false; return; }
+    setStudent({ name, email: node.querySelector('#p-email').value.trim() });
+    showHome();
+  };
+  node.querySelector('#next').addEventListener('click', go);
+  node.querySelectorAll('input').forEach(i =>
+    i.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
+  show(node);
+}
+
+/* ---------------- home ---------------- */
+
+function showHome() {
+  const student = getStudent();
+  if (!student) { showPortal(); return; }
+  const node = h(`
+    <div class="stack">
+      <section class="hero card">
+        <h2>Hi, ${esc(student.name.split(' ')[0])}! 👋</h2>
         <p>These three short activities help your teacher understand your English and design
         the right course for you. Do them in any order — your results are sent to your
         teacher automatically when you finish.</p>
+        <p class="student-line">Signed in as <strong>${esc(student.name)}</strong> ·
+          <a href="#" id="change-student">not you? change</a></p>
       </section>
       <section class="menu">
         <button class="card menu-card" data-go="english">
           <span class="menu-icon">🧭</span>
           <span class="menu-body"><strong>English Assessment</strong>
-          <small>Find your CEFR level (A1–C2) — vocabulary, reading &amp; listening · ~15 min</small></span>
+          <small>Find your CEFR level (Pre-A1–C2) — vocabulary, reading &amp; listening · ~15 min</small></span>
         </button>
         <button class="card menu-card" data-go="grammar">
           <span class="menu-icon">🧩</span>
@@ -104,37 +149,32 @@ function showHome() {
       else showTestIntro(k);
     }));
   node.querySelector('#teacher-link').addEventListener('click', e => { e.preventDefault(); showTeacherArea(); });
+  node.querySelector('#change-student').addEventListener('click', e => {
+    e.preventDefault();
+    setStudent(null);
+    showPortal();
+  });
   show(node);
 }
 
-/* ---------------- test intro & student identity ---------------- */
+/* ---------------- test intro ---------------- */
 
 function showTestIntro(kind) {
   const t = TESTS[kind];
+  const student = getStudent();
   const node = h(`
     <div class="stack">
-      <button class="back-btn" id="back">‹ Back</button>
+      <button class="back-btn" id="back">‹ Back to menu</button>
       <section class="card">
         <h2>${t.icon} ${t.title}</h2>
         <p>${t.blurb}</p>
         <ul class="bullets">${t.details.map(d => `<li>${d}</li>`).join('')}</ul>
-      </section>
-      <section class="card">
-        <label class="field"><span>Your full name *</span>
-          <input id="s-name" type="text" autocomplete="name" placeholder="e.g. María González"></label>
-        <label class="field"><span>Your email (optional)</span>
-          <input id="s-email" type="email" autocomplete="email" placeholder="you@example.com"></label>
-        <p class="err" id="err" hidden>Please enter your name so your teacher knows whose results these are.</p>
+        <p class="student-line">Taking the test: <strong>${esc(student.name)}</strong></p>
         <button class="primary" id="start">Start the test</button>
       </section>
     </div>`);
   node.querySelector('#back').addEventListener('click', showHome);
-  node.querySelector('#start').addEventListener('click', () => {
-    const name = node.querySelector('#s-name').value.trim();
-    if (!name) { node.querySelector('#err').hidden = false; return; }
-    const email = node.querySelector('#s-email').value.trim();
-    runTest(kind, { name, email });
-  });
+  node.querySelector('#start').addEventListener('click', () => runTest(kind, student));
   show(node);
 }
 
@@ -156,6 +196,7 @@ function runTest(kind, student) {
 
     const node = h(`
       <div class="stack">
+        <button class="back-btn" id="exit">‹ Back to menu</button>
         <div class="progress"><div class="progress-fill" style="width:${(session.answered / session.total) * 100}%"></div></div>
         <p class="q-count">Question ${session.answered + 1} of ${session.total}</p>
         <section class="card q-card">
@@ -172,6 +213,14 @@ function runTest(kind, student) {
           </div>
         </section>
       </div>`);
+
+    node.querySelector('#exit').addEventListener('click', () => {
+      if (session.answered === 0 ||
+          confirm('Leave this test and go back to the menu? Your progress will be lost.')) {
+        if (hasTTS) speechSynthesis.cancel();
+        showHome();
+      }
+    });
 
     if (canSpeak) {
       const btn = node.querySelector('#play');
@@ -221,7 +270,7 @@ function showTestResults(kind, student, r) {
     <div class="stack">
       <section class="card result-hero">
         <p class="result-label">${t.title} · result for <strong>${esc(student.name)}</strong></p>
-        <div class="cefr-badge">${r.level}</div>
+        <div class="cefr-badge${r.level.length > 2 ? ' long' : ''}">${r.level}</div>
         <h2>${r.info.name}</h2>
         <p>${r.info.summary}</p>
         <p class="result-meta">${r.correct}/${r.total} correct · ${r.minutes} min ·
@@ -300,30 +349,23 @@ function showNeedsLanguagePicker() {
 
 function runNeeds(lang) {
   const ui = NEEDS_UI[lang];
-  const answers = {};          // question id -> canonical EN value(s) / free text
-  let step = -1;               // -1 = identity screen
+  const student = getStudent();
+  const answers = { _name: student.name, _email: student.email };
+  let step = 0;
 
-  function renderIdentity() {
+  function renderIntro() {
     const node = h(`
       <div class="stack">
         <button class="back-btn" id="back">‹</button>
         <section class="card">
           <h2>${ui.title}</h2>
           <p>${ui.intro}</p>
-          <label class="field"><span>${ui.name} *</span><input id="n-name" type="text" autocomplete="name"></label>
-          <label class="field"><span>${ui.email}</span><input id="n-email" type="email" autocomplete="email"></label>
-          <p class="err" id="err" hidden>${ui.required}</p>
+          <p class="student-line"><strong>${esc(student.name)}</strong></p>
           <button class="primary" id="next">${ui.next} ›</button>
         </section>
       </div>`);
     node.querySelector('#back').addEventListener('click', showNeedsLanguagePicker);
-    node.querySelector('#next').addEventListener('click', () => {
-      const name = node.querySelector('#n-name').value.trim();
-      if (!name) { node.querySelector('#err').hidden = false; return; }
-      answers._name = name;
-      answers._email = node.querySelector('#n-email').value.trim();
-      step = 0; renderStep();
-    });
+    node.querySelector('#next').addEventListener('click', () => { step = 0; renderStep(); });
     show(node);
   }
 
@@ -370,7 +412,7 @@ function runNeeds(lang) {
     }
 
     node.querySelector('#back').addEventListener('click', () => {
-      if (step === 0) renderIdentity(); else { step--; renderStep(); }
+      if (step === 0) renderIntro(); else { step--; renderStep(); }
     });
     node.querySelector('#next').addEventListener('click', () => {
       let val;
@@ -429,7 +471,7 @@ function runNeeds(lang) {
     if (!ok) node.querySelector('#fb').hidden = false;
   }
 
-  renderIdentity();
+  renderIntro();
 }
 
 /* ---------------- teacher area (local archive) ---------------- */

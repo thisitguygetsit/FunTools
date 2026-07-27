@@ -87,6 +87,9 @@ body {
 .bullets { margin: 8px 0 0 18px; display: flex; flex-direction: column; gap: 6px; line-height: 1.5; }
 .bullets small { color: var(--dim); }
 
+.student-line { font-size: .85rem; color: var(--dim); margin-top: 12px; }
+.student-line a { color: var(--teal-soft); }
+
 .foot-note { text-align: center; font-size: .78rem; color: var(--dim); }
 .foot-note a { color: var(--dim); }
 
@@ -208,6 +211,7 @@ input.free { margin-top: 10px; }
   background: linear-gradient(135deg, var(--teal-soft), var(--gold-soft));
   box-shadow: 0 6px 24px rgba(76, 194, 169, .35);
 }
+.cefr-badge.long { font-size: 1.35rem; letter-spacing: .01em; }
 .result-hero h2 { font-family: var(--font-display); color: #fff; }
 .result-meta { color: var(--dim); font-size: .85rem; margin-top: 10px; }
 

@@ -16,7 +16,7 @@ to send to every new student:
    and Bahasa Indonesia**. Whatever language the student uses, the emailed report
    arrives in English.
 
-Both tests report a **CEFR level (A1–C2)** with a solid/developing band, a confidence
+Both tests report a **CEFR level (Pre-A1–C2)** with a solid/developing band, a confidence
 rating, can-do statements, and a skills breakdown.
 
 ## How results reach the teacher
@@ -51,7 +51,7 @@ that device.
 
 Plain HTML/CSS/JS (ES modules) — no build step, no framework, no dependencies, no
 tracking. Adaptive engine in `js/engine.js` (multistage staircase design), item
-banks in `js/data/` (60 English items + 60 grammar items, 10 per CEFR level),
+banks in `js/data/` (70 English + 70 grammar items, 10 per level from Pre-A1 to C2),
 translations in `js/data/needs-i18n.js`. Installable as a PWA.
 
 ### Editing the item banks
